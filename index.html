@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>موقع أشرف لتنزيل الفيديوهات والموسيقى</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#101828;font-family:Tahoma,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:12px}
+.brand{font-size:19px;font-weight:800}.brand small{display:block;font-size:11px;color:#667085;font-weight:400;margin-top:5px}
+a{color:#1769aa}.hero{max-width:900px;margin:30px auto;padding:0 18px;text-align:center}
+.eyebrow{color:#1670bd;font-weight:700;font-size:14px;margin:12px 0}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.45;margin:12px 0 18px}
+.lead{font-size:17px;line-height:1.9;color:#667085;max-width:760px;margin:0 auto 26px}
+.tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 34px}
+.tag{border:1px solid #e4e7ec;border-radius:9px;padding:8px 13px;color:#475467;font-weight:700;font-size:14px}
+.panel{max-width:760px;margin:0 auto 24px;border:1px solid #e4e7ec;border-radius:22px;padding:26px 22px;box-shadow:0 4px 18px #1018280b;text-align:right}
+.panel h2{font-size:25px;margin:0 0 22px}
+input{width:100%;height:62px;border:1px solid #d0d5dd;border-radius:14px;padding:0 18px;font:inherit;font-size:17px;outline:none}
+input:focus{border-color:#1680ed;box-shadow:0 0 0 3px #1680ed18}
+button{width:100%;height:62px;margin-top:14px;border:0;border-radius:13px;background:#087cf0;color:white;font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+.hint{color:#667085;font-size:14px;line-height:1.8;margin:15px 4px 0}
+#result{display:none;margin-top:15px;padding:13px;border-radius:12px;background:#eff8ff;color:#175cd3;line-height:1.8;font-size:14px}
+.note{max-width:760px;margin:0 auto 30px;padding:0 18px;color:#667085;font-size:13px;line-height:1.9;text-align:center}
+footer{text-align:center;padding:24px;border-top:1px solid #eee;color:#98a2b3;font-size:12px}
+@media(max-width:520px){header{height:68px}.brand{font-size:16px}.hero{margin-top:22px}.panel{padding:21px 16px}.panel h2{font-size:22px}.lead{font-size:15px}}
+</style></head><body>
+<header><div class="brand">موقع أشرف لتنزيل الفيديوهات والموسيقى<small>خدمة ويب تعمل من المتصفح</small></div><a href="#home">الرئيسية</a></header>
+<main id="home" class="hero">
+<div class="eyebrow">تنزيل المحتوى بسهولة</div>
+<h1>تحميل الفيديوهات وحفظ الصوت من الرابط 🎥</h1>
+<p class="lead">ألصق رابط المنشور أو الفيديو من إحدى المنصات المدعومة، ثم تابع إلى خيارات التنزيل المتاحة من المصدر أو الخدمة المصرّح بها.</p>
+<div class="tags"><span class="tag">TikTok</span><span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">X</span><span class="tag">YouTube</span><span class="tag">SoundCloud</span></div>
+<section class="panel"><h2>رابط الفيديو أو المنشور</h2>
+<form id="form"><input id="url" type="url" placeholder="ألصق الرابط هنا" required inputmode="url" autocomplete="url"><button type="submit">متابعة</button></form>
+<div id="result" role="status"></div>
+<p class="hint">ألصق رابط المنشور الذي تملكه أو لديك إذن بتنزيله. لا تدخل كلمة مرور حسابك أو بيانات تسجيل الدخول.</p></section>
+</main>
+<p class="note">تنبيه: هذه نسخة واجهة موقع. تفعيل التنزيل الفعلي يتطلب ربط خادم وخدمات متوافقة مع شروط كل منصة وحقوق أصحاب المحتوى. لا يتم تجاوز المحتوى الخاص أو أنظمة الحماية.</p>
+<footer>© <span id="year"></span> موقع أشرف لتنزيل الفيديوهات والموسيقى</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('form').addEventListener('submit',function(e){
+ e.preventDefault();const field=document.getElementById('url'),box=document.getElementById('result');
+ try{const u=new URL(field.value);if(!['http:','https:'].includes(u.protocol))throw 0;
+ box.style.display='block';box.textContent='تم التحقق من صيغة الرابط. هذه النسخة التجريبية لا تنفّذ التنزيل بعد؛ يلزم ربط محرك تنزيل وخادم يدعمان هذا المصدر بشكل قانوني.';
+ }catch(_){box.style.display='block';box.textContent='يرجى إدخال رابط صحيح يبدأ بـ https:// أو http://';}
+});
+</script></body></html>
